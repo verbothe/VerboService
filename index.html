@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <script>try{if(localStorage.getItem("tema-app")==="escuro"&&!/[?&]saida=/.test(location.search)){document.documentElement.dataset.tema="escuro";var m=document.querySelector('meta[name=theme-color]');if(m)m.content="#0E1A24"}}catch(e){}</script>
-<title>VerboService</title>
+<title>Verbo Service (teste)</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#F5F2EA">
 <meta name="mobile-web-app-capable" content="yes">
@@ -151,9 +151,9 @@ main{max-width:1040px;margin:0 auto;padding:24px}
 @keyframes entra{from{transform:translateX(26px);opacity:0}}
 @keyframes fade{from{opacity:0}}
 @media(max-width:820px){
-  .rail{top:auto;right:0;width:auto;height:60px;flex-direction:row;justify-content:space-around;padding:0 10px}
+  .rail{top:auto;right:0;width:auto;height:68px;flex-direction:row;justify-content:space-around;padding:0 10px}
   .rail .lg,.rail .sp{display:none}
-  .pane{margin-left:0;padding-bottom:76px}
+  .pane{margin-left:0;padding-bottom:92px}
   .grid{grid-template-columns:1fr}
   header{padding:10px 14px}main{padding:16px 14px}
 }
@@ -349,6 +349,27 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
 #cmp{padding:7px 9px}
 #cmp svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .shr{padding:12px 0;border-top:1px solid var(--bd)}
+.rail .rl{display:none}
+.mt{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:13px;color:var(--mu);letter-spacing:.8px;text-transform:uppercase;padding:2px 10px 8px}
+.mi{display:flex;align-items:center;gap:14px;width:100%;padding:12px 10px;margin:0 0 2px;border-radius:14px;border:1px solid transparent;background:transparent;text-align:left;color:var(--tx);font-weight:400}
+.mi:hover{background:var(--s2)}
+.mi.on{background:rgba(213,169,95,.12);border-color:rgba(213,169,95,.45)}
+.mi .mic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s2);color:var(--tx);flex:none}
+.mi.on .mic{background:var(--az);color:var(--du)}
+.mi .mic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mi b{display:block;font-size:15px}
+.mi small{display:block;color:var(--mu);font-size:12.5px;margin-top:1px}
+#jn.baixo aside{left:0;right:0;bottom:0;top:auto;border-radius:20px 20px 0 0;padding:10px 14px calc(16px + env(safe-area-inset-bottom));max-height:80vh;animation:sobeFolha .22s ease}
+#jn.baixo aside::before{content:"";display:block;width:38px;height:4px;border-radius:2px;background:var(--bd2);margin:2px auto 10px}
+@keyframes sobeFolha{from{transform:translateY(40px);opacity:0}}
+@media(min-width:821px){#jn.baixo aside{left:76px;right:auto;bottom:14px;width:330px;border-radius:16px}#jn.baixo aside::before{display:none}}
+@media(max-width:820px){
+  .rail{padding:0 8px calc(env(safe-area-inset-bottom))}
+  .rail button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;max-width:104px;width:auto;height:56px;border-radius:14px}
+  .rail svg{width:24px;height:24px}
+  .rail .rl{display:block;font-size:11px;font-weight:600;line-height:1}
+}
+[data-tema=escuro] .mi.on .mic{background:var(--du);color:#172B3A}
 #out{position:fixed;inset:0;display:none;flex-direction:column;background:transparent}
 #out iframe{flex:1;min-height:0;width:100%;border:0;background:transparent}
 #lt{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;flex:none;margin-top:auto;display:flex;align-items:center;gap:2.5em;padding:.9em 2.5em .9em 1.6em;border-top:.8em solid #6C998A;font-size:calc(var(--s,1)*1vw);line-height:1.1}
@@ -393,9 +414,24 @@ const ico={
   acomp:'<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
   hist:'<svg viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4.5v4h4"/><path d="M12 7.5V12l3 2"/></svg>',
   usuarios:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 5.3a3.5 3.5 0 0 1 0 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>',
+  gestao:'<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>',
   sair:'<svg viewBox="0 0 24 24"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9M15 8l4 4-4 4M19 12H9"/></svg>'
 };
-const rail=()=>'<nav class="rail"><div class="lg"><img src="icon-192.png" alt="Verbo Service"></div>'+[['lista','Programação'],['culto','Cronograma'],['live','Ao vivo'],['acomp','Acompanhar']].concat(papel==='admin'?[['hist','Histórico'],['usuarios','Usuários']]:[]).map(([k,t])=>`<button data-nav="${k}" title="${t}" aria-label="${t}" class="${vista===k?'on':''}"${!['lista','usuarios','hist'].includes(k)&&!atual?' disabled':''}>${ico[k]}</button>`).join('')+`<div class="sp"></div><button data-nav="sair" title="Sair" aria-label="Sair">${ico.sair}</button></nav>`;
+const GR_ATIVO={lista:['lista'],'g-culto':['culto','live','acomp'],'g-gestao':['hist','usuarios']};
+const rail=()=>'<nav class="rail"><div class="lg"><img src="icon-192.png" alt="Verbo Service"></div>'+[['lista','Programação','lista'],['g-culto','Culto','culto']].concat(papel==='admin'?[['g-gestao','Gestão','gestao']]:[]).map(([k,t,ic])=>`<button data-nav="${k}" title="${t}" aria-label="${t}" class="${(GR_ATIVO[k]||[]).includes(vista)?'on':''}">${ico[ic]}<span class="rl">${t}</span></button>`).join('')+`<div class="sp"></div><button data-nav="sair" title="Sair" aria-label="Sair">${ico.sair}<span class="rl">Sair</span></button></nav>`;
+const GRUPOS={
+  culto:{t:'Culto',i:[['culto','Cronograma','Editar a programação do culto'],['live','Ao vivo','Controlar o tempo do culto'],['acomp','Acompanhar','Somente visualização']]},
+  gestao:{t:'Gestão',i:[['hist','Histórico','Horários reais dos cultos'],['usuarios','Usuários','Perfis e acessos']]}
+};
+async function irPara(k){
+  if(window.flushNome)await window.flushNome();
+  if(k==='lista')lista();else if(k==='culto')culto(atual);else if(k==='live')live(atual);else if(k==='acomp')acompanhar(atual);else if(k==='hist')historicoLista();else if(k==='usuarios')usuarios();
+}
+function abrirMenu(g){
+  const G=GRUPOS[g];
+  janela('baixo','<b class="mt">'+G.t+'</b>'+G.i.map(([k,t,d])=>`<button class="mi${vista===k?' on':''}" data-go="${k}"><span class="mic">${ico[k]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join(''));
+  document.querySelectorAll('#jn .mi').forEach(b=>b.onclick=()=>{fechar();irPara(b.dataset.go)});
+}
 Object.defineProperty(AP,'innerHTML',{get(){return IH.get.call(AP)},set(v){
   document.body.classList.remove('ld');
   if(v.includes('class="box"')||v.includes('data-publico')){IH.set.call(AP,v)}
@@ -415,11 +451,16 @@ Object.defineProperty(AP,'innerHTML',{get(){return IH.get.call(AP)},set(v){
 async function manterTela(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(vista==='live'||vista==='acomp'||emSaida))manterTela()});
 AP.addEventListener('click',async e=>{
-  const b=e.target.closest('[data-nav]');if(!b||b.disabled)return;
+  const b=e.target.closest('[data-nav]');if(!b)return;
   const k=b.dataset.nav;
+  if(k==='g-culto'){
+    if(!atual){gota({titulo:'Escolha um culto',corpo:'Toque em um culto na Programação para abrir.'});if(vista!=='lista')lista();return}
+    abrirMenu('culto');return;
+  }
+  if(k==='g-gestao'){abrirMenu('gestao');return}
+  if(k==='lista'){await irPara('lista');return}
   if(window.flushNome)await window.flushNome();
-  if(k==='lista')lista();else if(k==='culto')culto(atual);else if(k==='live')live(atual);else if(k==='usuarios')usuarios();else if(k==='acomp')acompanhar(atual);else if(k==='hist')historicoLista();
-  else{await sb.auth.signOut();atual=null;papel='operador';meuId=null;epAtual=null;login()}
+  await sb.auth.signOut();atual=null;papel='operador';meuId=null;epAtual=null;login();
 });
 let bloqueado=false;
 async function carregarPapel(){
