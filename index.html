@@ -370,6 +370,20 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
   .rail .rl{display:block;font-size:11px;font-weight:600;line-height:1}
 }
 [data-tema=escuro] .mi.on .mic{background:var(--du);color:#172B3A}
+.rail .pil{display:none}
+@media(max-width:820px){
+  .rail,[data-tema=escuro] .rail{top:auto;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-width:460px;height:64px;margin:0 auto;padding:0 8px;border-radius:28px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,#1c3447,#172B3A);box-shadow:0 12px 32px rgba(0,0,0,.38);flex-direction:row;justify-content:space-around;align-items:center;gap:2px;z-index:6}
+  .rail::before{content:"";position:absolute;inset:4px;border-radius:24px;border:1px solid rgba(213,169,95,.16);pointer-events:none}
+  .rail .lg,.rail .sp{display:none}
+  .rail .pil{display:block;position:absolute;top:7px;left:0;height:48px;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:999px;background:rgba(213,169,95,.16);border:1px solid rgba(213,169,95,.5);box-shadow:0 0 18px rgba(213,169,95,.12);transition:transform .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1);opacity:0;pointer-events:none;z-index:0;will-change:transform,width}
+  .rail button{position:relative;z-index:1;flex:0 0 auto;max-width:none;width:auto;min-width:48px;height:48px;padding:0 12px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;border-radius:999px;border:1px solid transparent;background:transparent;color:#9fb1bd;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .rail button:hover{background:transparent;color:#9fb1bd}
+  .rail button.on,.rail button.on:hover{background:transparent;border-color:transparent;color:#D5A95F;padding:0 16px}
+  .rail svg{width:24px;height:24px;flex:none}
+  .rail .rl{display:none}
+  .rail button.on .rl{display:block;color:#F5F2EA;font-size:12.5px;font-weight:700;line-height:1;white-space:nowrap}
+  .pane{padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+}
 #out{position:fixed;inset:0;display:none;flex-direction:column;background:transparent}
 #out iframe{flex:1;min-height:0;width:100%;border:0;background:transparent}
 #lt{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;flex:none;margin-top:auto;display:flex;align-items:center;gap:2.5em;padding:.9em 2.5em .9em 1.6em;border-top:.8em solid #6C998A;font-size:calc(var(--s,1)*1vw);line-height:1.1}
@@ -418,7 +432,7 @@ const ico={
   sair:'<svg viewBox="0 0 24 24"><path d="M9 4H5.5A1.5 1.5 0 0 0 4 5.5v13A1.5 1.5 0 0 0 5.5 20H9M15 8l4 4-4 4M19 12H9"/></svg>'
 };
 const GR_ATIVO={lista:['lista'],'g-culto':['culto','live','acomp'],'g-gestao':['hist','usuarios']};
-const rail=()=>'<nav class="rail"><div class="lg"><img src="icon-192.png" alt="Verbo Service"></div>'+[['lista','Programação','lista'],['g-culto','Culto','culto']].concat(papel==='admin'?[['g-gestao','Gestão','gestao']]:[]).map(([k,t,ic])=>`<button data-nav="${k}" title="${t}" aria-label="${t}" class="${(GR_ATIVO[k]||[]).includes(vista)?'on':''}">${ico[ic]}<span class="rl">${t}</span></button>`).join('')+`<div class="sp"></div><button data-nav="sair" title="Sair" aria-label="Sair">${ico.sair}<span class="rl">Sair</span></button></nav>`;
+const rail=()=>'<nav class="rail"><span class="pil" aria-hidden="true"></span><div class="lg"><img src="icon-192.png" alt="Verbo Service"></div>'+[['lista','Programação','lista'],['g-culto','Culto','culto']].concat(papel==='admin'?[['g-gestao','Gestão','gestao']]:[]).map(([k,t,ic])=>`<button data-nav="${k}" title="${t}" aria-label="${t}" class="${(GR_ATIVO[k]||[]).includes(vista)?'on':''}">${ico[ic]}<span class="rl">${t}</span></button>`).join('')+`<div class="sp"></div><button data-nav="sair" title="Sair" aria-label="Sair">${ico.sair}<span class="rl">Sair</span></button></nav>`;
 const GRUPOS={
   culto:{t:'Culto',i:[['culto','Cronograma','Editar a programação do culto'],['live','Ao vivo','Controlar o tempo do culto'],['acomp','Acompanhar','Somente visualização']]},
   gestao:{t:'Gestão',i:[['hist','Histórico','Horários reais dos cultos'],['usuarios','Usuários','Perfis e acessos']]}
@@ -432,18 +446,34 @@ function abrirMenu(g){
   janela('baixo','<b class="mt">'+G.t+'</b>'+G.i.map(([k,t,d])=>`<button class="mi${vista===k?' on':''}" data-go="${k}"><span class="mic">${ico[k]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join(''));
   document.querySelectorAll('#jn .mi').forEach(b=>b.onclick=()=>{fechar();irPara(b.dataset.go)});
 }
+function posRail(animar){
+  const nav=document.querySelector('.rail'),pil=nav&&nav.querySelector('.pil');
+  if(!nav||!pil)return;
+  const on=nav.querySelector('button.on');
+  if(!on||getComputedStyle(pil).display==='none'){pil.style.opacity='0';return}
+  if(!animar)pil.style.transition='none';
+  pil.style.setProperty('--x',on.offsetLeft+'px');
+  pil.style.setProperty('--w',on.offsetWidth+'px');
+  pil.style.opacity='1';
+  if(!animar){void pil.offsetWidth;pil.style.transition=''}
+}
+addEventListener('resize',()=>posRail(false));
+addEventListener('orientationchange',()=>setTimeout(()=>posRail(false),250));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>posRail(false));
 Object.defineProperty(AP,'innerHTML',{get(){return IH.get.call(AP)},set(v){
   document.body.classList.remove('ld');
   if(v.includes('class="box"')||v.includes('data-publico')){IH.set.call(AP,v)}
   else{
     let pane=AP.querySelector(':scope > .pane'),nav=AP.querySelector(':scope > .rail');
-    if(!pane||!nav){IH.set.call(AP,rail()+'<div class="pane"></div>');pane=AP.querySelector(':scope > .pane')}
+    const primeira=!pane||!nav;
+    if(primeira){IH.set.call(AP,rail()+'<div class="pane"></div>');pane=AP.querySelector(':scope > .pane')}
     else{
       const t=document.createElement('div');t.innerHTML=rail();const nv=t.firstChild;
       if(nv.children.length!==nav.children.length)nav.replaceWith(nv);
       else{const nb=nv.querySelectorAll('[data-nav]');nav.querySelectorAll('[data-nav]').forEach((b,i)=>{b.className=nb[i].className;b.disabled=nb[i].disabled})}
     }
     pane.innerHTML=v;
+    requestAnimationFrame(()=>posRail(!primeira));
     if(ultVista!==vista){ultVista=vista;window.scrollTo(0,0)}
   }
   if(vista!=='live'&&vista!=='acomp'&&wl){wl.release().catch(()=>{});wl=null}
