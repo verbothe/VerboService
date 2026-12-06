@@ -398,6 +398,9 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
   .rail{display:none}
   .pane{margin-left:0;padding-top:calc(54px + env(safe-area-inset-top,0px))}
   header{top:calc(54px + env(safe-area-inset-top,0px))}
+  header .dup{display:none!important}
+  header.so-tit{display:none}
+  #tbar #tbs[hidden]{display:none}
   #app{transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s,border-radius .34s}
   body.comnav #tbar{display:flex}
   #tbar{position:fixed;top:0;left:0;right:0;z-index:7;align-items:center;gap:12px;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0 calc(12px + env(safe-area-inset-left,0px));background:var(--az);color:#F5F2EA;border-bottom:1px solid rgba(255,255,255,.08);transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s}
@@ -483,15 +486,35 @@ const I_TEMA='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M
 function montarMenuMobile(){
   if(document.getElementById('tbar'))return;
   const d=document.createElement('div');
-  d.innerHTML='<div id="tbar"><button id="tbm" aria-label="Abrir menu">'+I_MENU+'</button><b id="tbt"></b><button id="tbtm" aria-label="Alternar tema">'+I_TEMA+'</button></div><div id="dws"></div><aside id="dw" aria-hidden="true"></aside>';
+  d.innerHTML='<div id="tbar"><button id="tbm" aria-label="Abrir menu">'+I_MENU+'</button><b id="tbt"></b><button id="tbs" aria-label="Avisos" hidden></button><button id="tbtm" aria-label="Alternar tema">'+I_TEMA+'</button></div><div id="dws"></div><aside id="dw" aria-hidden="true"></aside>';
   while(d.firstChild)document.body.appendChild(d.firstChild);
   document.getElementById('tbm').onclick=()=>abrirDw();
   document.getElementById('dws').onclick=fecharDw;
   document.getElementById('tbtm').onclick=alternarTemaApp;
+  document.getElementById('tbs').onclick=()=>{const x=document.getElementById('sino');if(x)x.click()};
   addEventListener('keydown',e=>{if(e.key==='Escape')fecharDw()});
   addEventListener('resize',()=>{if(innerWidth>820)fecharDw()});
 }
 function alternarTemaApp(){temaApp=temaApp==='escuro'?'claro':'escuro';try{localStorage.setItem('tema-app',temaApp)}catch(e){}aplicarTema(temaApp);const t=document.getElementById('tm');if(t&&window.pintaTm)try{pintaTm()}catch(e){}}
+function limpaCabecalho(){
+  const h=document.querySelector('.pane > header'),bs=document.getElementById('tbs');
+  const sino=document.getElementById('sino');
+  if(bs){
+    bs.hidden=!sino;
+    if(sino){const pinta=()=>{const x=document.getElementById('sino');if(x&&bs)bs.innerHTML=x.innerHTML};pinta();setTimeout(pinta,300);setTimeout(pinta,1200)}
+  }
+  if(!h)return;
+  const t=TB_TIT[vista],b=h.querySelector(':scope > b');
+  if(b&&b.textContent.trim()===t)b.classList.add('dup');
+  h.querySelectorAll('#tm,#sair,#sino').forEach(e=>e.classList.add('dup'));
+  const vis=[...h.children].some(c=>{
+    if(c.classList.contains('dup'))return false;
+    if(c.matches('button,input,select,a'))return true;
+    const f=[...c.querySelectorAll('button,input,select,a')];
+    return f.length?f.some(e=>!e.classList.contains('dup')&&!e.hidden):!!c.textContent.trim();
+  });
+  h.classList.toggle('so-tit',!vis);
+}
 function atualizaTb(){const t=document.getElementById('tbt');if(t)t.textContent=TB_TIT[vista]||'Verbo Service'}
 function abrirDw(){
   const w=document.getElementById('dw');if(!w)return;
@@ -562,7 +585,7 @@ Object.defineProperty(AP,'innerHTML',{get(){return IH.get.call(AP)},set(v){
       else{const nb=nv.querySelectorAll('[data-nav]');nav.querySelectorAll('[data-nav]').forEach((b,i)=>{b.className=nb[i].className;b.disabled=nb[i].disabled});}
     }
     pane.innerHTML=v;
-    montarMenuMobile();document.body.classList.add('comnav');atualizaTb();fecharDw();
+    montarMenuMobile();document.body.classList.add('comnav');atualizaTb();limpaCabecalho();fecharDw();
     requestAnimationFrame(()=>posRail(!primeira));
     if(ultVista!==vista){ultVista=vista;window.scrollTo(0,0)}
   }
@@ -1230,8 +1253,6 @@ async function perfil(){
     <section class="pfc"><h3>Dados pessoais</h3>
       <label class="pf-l">Nome<input id="pfn" type="text" autocomplete="name" maxlength="60" value="${esc(meuMeta.nome||'')}" placeholder="${esc(meuEmail.split('@')[0])}"></label>
       <div class="pf-l">E-mail<span class="pf-ro">${esc(meuEmail)}</span></div>
-      <label class="pf-l">Celular<input id="pfc" type="tel" autocomplete="tel" maxlength="24" value="${esc(meuMeta.celular||'')}" placeholder="Adicionar número"></label>
-      <label class="pf-l">Cidade<input id="pfd" type="text" autocomplete="address-level2" maxlength="60" value="${esc(meuMeta.cidade||'')}" placeholder="Sua cidade"></label>
       <button class="p" id="pfs">Salvar alterações</button>
     </section>
     <section class="pfc"><h3>Configurações</h3>
@@ -1247,7 +1268,7 @@ async function perfil(){
   const ok=(t,c)=>gota({titulo:t,corpo:c});
   $('#pfs').onclick=async()=>{
     const b=$('#pfs');b.disabled=true;
-    const d={nome:$('#pfn').value.trim(),celular:$('#pfc').value.trim(),cidade:$('#pfd').value.trim()};
+    const d={nome:$('#pfn').value.trim()};
     const x=await sb.auth.updateUser({data:d});
     b.disabled=false;
     if(x.error){ok('Não foi possível salvar',x.error.message);return}
