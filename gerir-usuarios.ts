@@ -55,6 +55,17 @@ Deno.serve(async (req) => {
       return json(200, { ok: true });
     }
 
+    if (b.acao === "recusar") {
+      const id = String(b.user_id ?? "");
+      if (!id) return json(400, { erro: "Usuário não informado." });
+      const { data: alvo } = await adm.from("perfis").select("pendente").eq("user_id", id).maybeSingle();
+      if (!alvo || alvo.pendente !== true) return json(400, { erro: "Só é possível recusar pedidos pendentes." });
+      await adm.from("perfis").delete().eq("user_id", id);
+      const { error } = await adm.auth.admin.deleteUser(id);
+      if (error) return json(400, { erro: error.message });
+      return json(200, { ok: true });
+    }
+
     return json(400, { erro: "Ação desconhecida." });
   } catch (e) {
     return json(500, { erro: String((e as Error).message ?? e) });

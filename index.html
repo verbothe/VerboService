@@ -410,7 +410,7 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
 .uac{display:flex;align-items:center;gap:6px}
 .uac select{width:auto;min-width:128px;padding:7px 28px 7px 10px;font-size:13px;height:38px}
 .ib{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none}
-.sn{display:flex;gap:8px;margin-top:6px}.sn input{margin:0;flex:1;min-width:0}.sn button{flex:none;padding:0 14px}
+.snp{display:flex;gap:8px;margin-top:6px}.snp input{margin:0;flex:1;min-width:0}.snp button{flex:none;padding:0 14px}
 .bt2{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 @media(max-width:820px){
   .uc{grid-template-columns:36px 1fr}
@@ -418,6 +418,18 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
   .uac select{flex:1;min-width:0}
   .uh .p span{display:none}.uh .p{padding:9px 11px}
 }
+
+.lk{display:block;margin:16px auto 0;padding:6px 8px;border:0;background:transparent;color:var(--mu);font-size:13.5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lk b{color:var(--sg2);font-weight:700}
+.lk:hover{background:transparent;color:var(--tx)}
+.sol{margin:0 0 16px;padding:12px;border-radius:16px;background:rgba(213,169,95,.12);border:1px solid rgba(213,169,95,.4)}
+.sol h3{margin:0 0 10px;font:700 12.5px/1 'Manrope',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9a7430;display:flex;align-items:center;gap:8px}
+[data-tema=escuro] .sol h3{color:#e0b562}
+.sol h3 i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#D5A95F;color:#172B3A;font-size:11.5px}
+.sol .uc:last-child{margin-bottom:0}
+.ib.ok{background:rgba(108,153,138,.2);border-color:rgba(108,153,138,.6);color:#3F6F5F}
+[data-tema=escuro] .ib.ok{color:#8FC1AF}
+.bdg{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#D5A95F;color:#172B3A;font:800 11.5px/1 'Manrope',system-ui,sans-serif}
 #tbar,#dw,#dws{display:none}
 @media(max-width:820px){
   .rail{display:none}
@@ -561,6 +573,11 @@ function abrirDw(){
     await irPara(k);
   };
   w.setAttribute('aria-hidden','false');document.body.classList.add('dw-open');
+  if(papel==='admin'){
+    const pinta=n=>{const bt=w.querySelector('button[data-go=usuarios]');if(!bt)return;let e=bt.querySelector('.bdg');if(e)e.remove();if(n>0){e=document.createElement('em');e.className='bdg';e.textContent=n;bt.appendChild(e)}};
+    pinta(pendCount);
+    sb.from('perfis').select('user_id',{count:'exact',head:true}).eq('pendente',true).then(r=>{pendCount=r.count||0;pinta(pendCount)});
+  }
 }
 function fecharDw(){const w=document.getElementById('dw');if(w)w.setAttribute('aria-hidden','true');document.body.classList.remove('dw-open')}
 function fecharSub(){const x=document.querySelector('.rail .sub');if(x){x.classList.remove('aberto');x.dataset.g=''}}
@@ -637,19 +654,20 @@ AP.addEventListener('click',async e=>{
   if(window.flushNome)await window.flushNome();
   await sb.auth.signOut();atual=null;papel='operador';meuId=null;epAtual=null;login();
 });
-let bloqueado=false;
+let bloqueado=false,aguardando=false,pendCount=0;
 let meuEmail='',meuMeta={};
 async function carregarPapel(){
-  bloqueado=false;
+  bloqueado=false;aguardando=false;
   try{
     const {data:{session}}=await sb.auth.getSession();const user=session&&session.user;
     if(!user){papel='operador';return}
     meuEmail=user.email||'';meuMeta=user.user_metadata||{};
-    let r=await sb.from('perfis').select('papel,ativo').eq('user_id',user.id).maybeSingle();
+    let r=await sb.from('perfis').select('papel,ativo,pendente').eq('user_id',user.id).maybeSingle();
+    if(r.error)r=await sb.from('perfis').select('papel,ativo').eq('user_id',user.id).maybeSingle();
     if(r.error)r=await sb.from('perfis').select('papel').eq('user_id',user.id).maybeSingle();
     if(r.error)return;
     const d=r.data;papel='operador';
-    if(d){if(d.ativo===false)bloqueado=true;else if(d.papel==='admin')papel='admin'}
+    if(d){aguardando=d.pendente===true;if(d.ativo===false)bloqueado=true;else if(d.papel==='admin')papel='admin'}
   }catch(e){}
 }
 let temaApp='claro';
@@ -808,7 +826,7 @@ function gerarPDF(c,it,o){
 const ICO_SINO='<svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9z"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
 /* ---- aviso discreto (toast): uma mensagem pequena no topo, some sozinha ---- */
 const TS={fila:[],ativo:false};
-function abrirDoAviso(n){if(n&&n.culto_id&&vista)culto(n.culto_id)}
+function abrirDoAviso(n){if(!n||!vista)return;if(n.culto_id)culto(n.culto_id);else if(n.ir)irPara(n.ir)}
 function gota(n){TS.fila.push(n||{});if(!TS.ativo)toastProximo()}
 function toastProximo(){
   const n=TS.fila.shift();
@@ -934,8 +952,9 @@ async function admin(){
   meuId=session.user.id;
   preLista=Promise.resolve(sb.from('cultos').select('*').order('data').order('hora_inicio'));
   await carregarPapel();
-  if(bloqueado){await sb.auth.signOut();login('Seu acesso foi bloqueado. Fale com um administrador.');return}
+  if(bloqueado){await sb.auth.signOut();login(aguardando?'Seu pedido de acesso está aguardando a aprovação de um administrador.':'Seu acesso foi bloqueado. Fale com um administrador.');return}
   ouvirAvisos();
+  if(papel==='admin')avisaPendentes();
   presenca(true);
   entrada();
 }
@@ -1005,11 +1024,12 @@ function definirSenha(msg=''){
 }
 function login(msg='',ok=false){
   clearInterval(timer);
-  $('#app').innerHTML=`<div class="entrada">${ladoHTML()}<div class="box"><h1>Entrar</h1><p class="vz" style="margin:0">Acesse o cronograma e o painel ao vivo.</p><p class="err${ok?' ok':''}" id="er">${esc(msg)}</p><form id="fm"><div class="fl"><input id="em" type="email" placeholder=" " autocomplete="username"><label for="em">E-mail</label></div><div class="fl sn"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw">Senha</label><button type="button" class="ol" id="ver" aria-label="Mostrar senha">${OLHO}</button></div><p class="aviso" id="caps" hidden>Caps Lock ligado</p><div class="row"><button class="p" id="go" type="submit">Entrar</button><button class="g" id="esq" type="button">Esqueci a senha</button></div></form></div></div>`;
+  $('#app').innerHTML=`<div class="entrada">${ladoHTML()}<div class="box"><h1>Entrar</h1><p class="vz" style="margin:0">Acesse o cronograma e o painel ao vivo.</p><p class="err${ok?' ok':''}" id="er">${esc(msg)}</p><form id="fm"><div class="fl"><input id="em" type="email" placeholder=" " autocomplete="username"><label for="em">E-mail</label></div><div class="fl sn"><input id="pw" type="password" placeholder=" " autocomplete="current-password"><label for="pw">Senha</label><button type="button" class="ol" id="ver" aria-label="Mostrar senha">${OLHO}</button></div><p class="aviso" id="caps" hidden>Caps Lock ligado</p><div class="row"><button class="p" id="go" type="submit">Entrar</button><button class="g" id="esq" type="button">Esqueci a senha</button></div></form><button class="lk" id="sol" type="button">Ainda não tem acesso? <b>Solicitar acesso</b></button></div></div>`;
   const {aviso,erro}=entradaUI();
   olhoSenha();
   const caps=e=>{$('#caps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))};
   $('#pw').addEventListener('keydown',caps);$('#pw').addEventListener('keyup',caps);
+  $('#sol').onclick=()=>solicitar();
   $('#esq').onclick=async()=>{
     const em=$('#em').value.trim();
     if(!em){erro('Digite seu e-mail e clique em Esqueci a senha.');return}
@@ -1030,6 +1050,38 @@ function login(msg='',ok=false){
   };
   if(matchMedia('(min-width:821px)').matches)$('#em').focus();
   proximoCulto();
+}
+
+function solicitar(msg=''){
+  clearInterval(timer);
+  $('#app').innerHTML=`<div class="entrada">${ladoHTML()}<div class="box"><h1>Solicitar acesso</h1><p class="vz" style="margin:0">Preencha seus dados. Um administrador vai analisar o pedido. Se aprovar, você entra com o e-mail e a senha escolhidos aqui.</p><p class="err" id="er">${esc(msg)}</p><form id="fm"><div class="fl"><input id="sn" type="text" placeholder=" " autocomplete="name" maxlength="80"><label for="sn">Nome completo</label></div><div class="fl"><input id="em" type="email" placeholder=" " autocomplete="email" autocapitalize="none" maxlength="120"><label for="em">E-mail</label></div><div class="fl"><input id="sf" type="text" placeholder=" " autocomplete="organization-title" maxlength="80"><label for="sf">Função no departamento</label></div><div class="fl sn"><input id="pw" type="password" placeholder=" " autocomplete="new-password" maxlength="72"><label for="pw">Crie uma senha (mín. 8)</label><button type="button" class="ol" id="ver" aria-label="Mostrar senha">${OLHO}</button></div><input id="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0"><div class="row"><button class="p" id="go" type="submit">Enviar pedido</button><button class="g" id="vl2" type="button">Voltar</button></div></form></div></div>`;
+  const {erro}=entradaUI();
+  olhoSenha();
+  $('#vl2').onclick=()=>login();
+  $('#fm').onsubmit=async e=>{
+    e.preventDefault();
+    const nome=$('#sn').value.trim(),email=$('#em').value.trim().toLowerCase(),funcao=$('#sf').value.trim(),senha=$('#pw').value;
+    if(nome.length<2){erro('Digite seu nome completo.');return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){erro('Digite um e-mail válido.');return}
+    if(funcao.length<2){erro('Informe sua função no departamento.');return}
+    if(senha.length<8){erro('A senha precisa de pelo menos 8 caracteres.');return}
+    const b=$('#go');b.disabled=true;b.textContent='Enviando…';
+    const r=await sb.functions.invoke('solicitar-acesso',{body:{nome,email,funcao,senha,site:$('#site').value}});
+    let m='';
+    if(r.error){m=r.error.message||'';try{const j=await r.error.context.json();if(j&&j.erro)m=j.erro}catch(_){}if(!m||/not found|404|Failed to send/i.test(m))m='O envio de pedidos ainda não está ativo. Fale com um administrador.'}
+    else if(r.data&&r.data.erro)m=r.data.erro;
+    if(m){b.disabled=false;b.textContent='Enviar pedido';erro(m);return}
+    document.querySelector('.entrada .box').innerHTML=`<h1>Pedido enviado</h1><p class="vz" style="margin:6px 0 0">Obrigado, ${esc(nome.split(' ')[0])}. Assim que um administrador aprovar, é só entrar com <b>${esc(email)}</b> e a senha que você criou.</p><div class="row" style="margin-top:20px"><button class="p" id="ok2" type="button">Voltar para entrar</button></div>`;
+    $('#ok2').onclick=()=>login();
+  };
+  $('#sn').focus();
+}
+async function avisaPendentes(){
+  try{
+    const r=await sb.from('perfis').select('user_id',{count:'exact',head:true}).eq('pendente',true);
+    pendCount=r.count||0;
+    if(pendCount>0)gota({titulo:pendCount===1?'1 pedido de acesso':pendCount+' pedidos de acesso',corpo:'Toque para analisar em Usuários.',ir:'usuarios'});
+  }catch(e){}
 }
 const hhmm=ms=>new Date(ms).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const baseMs=c=>new Date(c.data+'T'+c.hora_inicio.slice(0,5)+':00').getTime();
@@ -1298,18 +1350,21 @@ async function usuarios(){
   if(papel!=='admin'){lista();return}
   vista='usuarios';ocupado();clearInterval(timer);document.onkeydown=null;
   const [r,u0]=await Promise.all([sb.from('perfis').select('*').order('email'),sb.auth.getSession()]);
-  const data=r.data||[],eu=u0.data.session&&u0.data.session.user;
+  const todos=r.data||[],eu=u0.data.session&&u0.data.session.user;
+  const pend=todos.filter(u=>u.pendente===true),data=todos.filter(u=>u.pendente!==true);pendCount=pend.length;
+  const I_OK='<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',I_NO='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  const solHTML=pend.length?`<section class="sol"><h3>Solicitações de acesso <i>${pend.length}</i></h3>${pend.map(u=>`<div class="uc sl" data-id="${u.user_id}"><span class="ua">${esc(((u.nome||u.email||'?')[0]).toUpperCase())}</span><div class="ui"><b>${esc(u.nome||'(sem nome)')}</b><small>${esc(u.email||'')}${u.funcao?' · '+esc(u.funcao):''}</small></div><div class="uac"><select class="pp2" aria-label="Função no app"><option value="operador">Operador</option><option value="admin">Administrador</option></select><button class="ib ok" data-a="ok" title="Aprovar acesso" aria-label="Aprovar">${I_OK}</button><button class="ib r" data-a="no" title="Recusar" aria-label="Recusar">${I_NO}</button></div></div>`).join('')}</section>`:'';
   const rows=data.map(u=>{
     const meu=eu&&u.user_id===eu.id,at=u.ativo!==false,em=u.email||'(sem e-mail)';
-    return `<div class="uc${at?'':' bl'}" data-id="${u.user_id}"><span class="ua">${esc((em[0]||'?').toUpperCase())}</span><div class="ui"><b>${esc(em)}</b><small>${meu?'Você · ':''}${at?'Ativo':'Bloqueado'}</small></div><div class="uac"><select class="pp" aria-label="Função"${meu?' disabled':''}><option value="operador"${u.papel==='operador'?' selected':''}>Operador</option><option value="admin"${u.papel==='admin'?' selected':''}>Administrador</option></select><button class="ib g" data-a="pw" title="Definir nova senha" aria-label="Definir nova senha"${meu?' disabled':''}>${I_KEY}</button><button class="ib ${at?'r':'g'}" data-a="bl" title="${at?'Bloquear acesso':'Desbloquear acesso'}" aria-label="${at?'Bloquear':'Desbloquear'}"${meu?' disabled':''}>${at?I_LOCK:I_UNLOCK}</button></div></div>`;
+    return `<div class="uc${at?'':' bl'}" data-id="${u.user_id}"><span class="ua">${esc((em[0]||'?').toUpperCase())}</span><div class="ui"><b>${esc(em)}</b><small>${meu?'Você · ':''}${u.nome?esc(u.nome)+' · ':''}${u.funcao?esc(u.funcao)+' · ':''}${at?'Ativo':'Bloqueado'}</small></div><div class="uac"><select class="pp" aria-label="Função"${meu?' disabled':''}><option value="operador"${u.papel==='operador'?' selected':''}>Operador</option><option value="admin"${u.papel==='admin'?' selected':''}>Administrador</option></select><button class="ib g" data-a="pw" title="Definir nova senha" aria-label="Definir nova senha"${meu?' disabled':''}>${I_KEY}</button><button class="ib ${at?'r':'g'}" data-a="bl" title="${at?'Bloquear acesso':'Desbloquear acesso'}" aria-label="${at?'Bloquear':'Desbloquear'}"${meu?' disabled':''}>${at?I_LOCK:I_UNLOCK}</button></div></div>`;
   }).join('');
   const ativos=data.filter(u=>u.ativo!==false).length;
-  $('#app').innerHTML=`<header><b>Usuários</b></header><main class="um"><div class="uh"><div><b>${data.length} ${data.length===1?'usuário':'usuários'}</b><small>${ativos} ${ativos===1?'ativo':'ativos'} · Operadores controlam o cronograma; administradores também gerenciam usuários e a saída.</small></div><button class="p" id="uadd">${I_MAIS}<span>Adicionar</span></button></div>${r.error?'<p class="err">Não foi possível carregar a lista.</p>':''}<div id="us">${rows||'<p class="vz">Nenhum usuário encontrado.</p>'}</div></main>`;
+  $('#app').innerHTML=`<header><b>Usuários</b></header><main class="um"><div class="uh"><div><b>${data.length} ${data.length===1?'usuário':'usuários'}</b><small>${ativos} ${ativos===1?'ativo':'ativos'} · Operadores controlam o cronograma; administradores também gerenciam usuários e a saída.</small></div><button class="p" id="uadd">${I_MAIS}<span>Adicionar</span></button></div>${r.error?'<p class="err">Não foi possível carregar a lista.</p>':''}${solHTML}<div id="us">${rows||'<p class="vz">Nenhum usuário encontrado.</p>'}</div></main>`;
   const ok=(t,c)=>gota({titulo:t,corpo:c});
   $('#uadd').onclick=()=>{
     janela('centro',`<h2>Novo usuário</h2>
       <label>E-mail<input id="ne" type="email" autocomplete="off" autocapitalize="none" placeholder="nome@email.com"></label>
-      <label>Senha<div class="sn"><input id="ns" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="ng">Gerar</button></div></label>
+      <label>Senha<div class="snp"><input id="ns" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="ng">Gerar</button></div></label>
       <label>Função no app<select id="nf"><option value="operador">Operador — controla o cronograma</option><option value="admin">Administrador — também gerencia usuários e saída</option></select></label>
       <p class="vz" style="margin:10px 0 0">O acesso é liberado na hora. Passe o e-mail e a senha para a pessoa.</p>
       <div class="bt2"><button class="g" id="nc">Cancelar</button><button class="p" id="nk">Criar usuário</button></div>`);
@@ -1332,9 +1387,22 @@ async function usuarios(){
     if(x.error)ok('Não foi possível alterar',x.error.message);else ok('Função atualizada','A mudança vale no próximo acesso da pessoa.');
     usuarios();
   };
-  $('#us').onclick=async e=>{
+  $('.um').onclick=async e=>{
     const btn=e.target.closest('button[data-a]');if(!btn||btn.disabled)return;
-    const w=btn.closest('.uc'),u=data.find(z=>z.user_id===w.dataset.id);if(!u)return;
+    const w=btn.closest('.uc'),u=data.find(z=>z.user_id===w.dataset.id)||pend.find(z=>z.user_id===w.dataset.id);if(!u)return;
+    if(btn.dataset.a==='ok'||btn.dataset.a==='no'){
+      const sl=pend.find(z=>z.user_id===w.dataset.id);if(!sl)return;
+      if(btn.dataset.a==='ok'){
+        const pf=w.querySelector('.pp2').value;
+        const x=await sb.from('perfis').update({ativo:true,pendente:false,papel:pf}).eq('user_id',sl.user_id);
+        if(x.error)ok('Não foi possível aprovar',x.error.message);else ok('Acesso liberado',(sl.nome||sl.email)+' já pode entrar.');
+      }else{
+        if(!confirm('Recusar o pedido de '+(sl.nome||sl.email)+'? O cadastro será apagado.'))return;
+        const x=await chamarUsuarios({acao:'recusar',user_id:sl.user_id});
+        if(x.erro)ok('Não foi possível recusar',x.erro);else ok('Pedido recusado','O cadastro foi apagado.');
+      }
+      usuarios();return;
+    }
     if(btn.dataset.a==='bl'){
       const at=u.ativo!==false;
       if(at&&!confirm('Bloquear o acesso de '+(u.email||'este usuário')+'?'))return;
@@ -1344,7 +1412,7 @@ async function usuarios(){
     }
     if(btn.dataset.a==='pw'){
       janela('centro',`<h2>Nova senha</h2><p class="vz" style="margin:0 0 6px">${esc(u.email||'')}</p>
-        <label>Senha<div class="sn"><input id="ps" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="pg">Gerar</button></div></label>
+        <label>Senha<div class="snp"><input id="ps" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="pg">Gerar</button></div></label>
         <div class="bt2"><button class="g" id="pc">Cancelar</button><button class="p" id="pk">Salvar senha</button></div>`);
       $('#ps').focus();
       $('#pg').onclick=()=>{$('#ps').value=senhaAleatoria()};
