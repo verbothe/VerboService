@@ -393,6 +393,31 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
 .pf-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14.5px}
 .pf-r:last-child{border-bottom:0}
 .pf-st{font-size:12.5px;color:var(--mu)}.pf-st.ok{color:var(--sg2)}
+
+.um{max-width:720px;margin:0 auto}
+.uh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.uh b{display:block;font:700 16px/1.2 'Manrope',system-ui,sans-serif}
+.uh small{display:block;color:var(--mu);font-size:12px;margin-top:3px;line-height:1.35}
+.uh .p{display:flex;align-items:center;gap:6px;flex:none;padding:9px 14px;white-space:nowrap}
+.uh .p svg,.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.uc{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:6px 12px;background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:7px}
+[data-tema=escuro] .uc{background:var(--s1)}
+.uc.bl{opacity:.72;border-color:rgba(180,80,60,.4)}
+.ua{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(213,169,95,.22);color:#9a7430;font:800 15px/1 'Manrope',system-ui,sans-serif}
+[data-tema=escuro] .ua{color:#e0b562}
+.ui{min-width:0}.ui b{display:block;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui small{display:block;color:var(--mu);font-size:12px;margin-top:1px}
+.uac{display:flex;align-items:center;gap:6px}
+.uac select{width:auto;min-width:128px;padding:7px 28px 7px 10px;font-size:13px;height:38px}
+.ib{width:38px;height:38px;padding:0;display:grid;place-items:center;flex:none}
+.sn{display:flex;gap:8px;margin-top:6px}.sn input{margin:0;flex:1;min-width:0}.sn button{flex:none;padding:0 14px}
+.bt2{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+@media(max-width:820px){
+  .uc{grid-template-columns:36px 1fr}
+  .uac{grid-column:1 / -1}
+  .uac select{flex:1;min-width:0}
+  .uh .p span{display:none}.uh .p{padding:9px 11px}
+}
 #tbar,#dw,#dws{display:none}
 @media(max-width:820px){
   .rail{display:none}
@@ -404,7 +429,9 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
   #app{transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s,border-radius .34s}
   body.comnav #tbar{display:flex}
   #tbar{position:fixed;top:0;left:0;right:0;z-index:7;align-items:center;gap:12px;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 12px 0 calc(12px + env(safe-area-inset-left,0px));background:var(--az);color:#F5F2EA;border-bottom:1px solid rgba(255,255,255,.08);transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .34s}
-  #tbar b{flex:1;font:700 16px/1 'Manrope',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tbar b{flex:1;display:flex;align-items:center;gap:9px;min-width:0;font:800 16.5px/1.3 'Manrope',system-ui,sans-serif;letter-spacing:-.015em;white-space:nowrap}
+  #tbar b img{width:28px;height:28px;border-radius:8px;flex:none;object-fit:contain}
+  #tbar b span{overflow:hidden;text-overflow:ellipsis;padding-bottom:1px}
   #tbar button{width:38px;height:38px;padding:0;display:grid;place-items:center;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#F5F2EA;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   #tbar button:active{background:rgba(255,255,255,.16)}
   #tbar svg,#dw svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -486,7 +513,7 @@ const I_TEMA='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M
 function montarMenuMobile(){
   if(document.getElementById('tbar'))return;
   const d=document.createElement('div');
-  d.innerHTML='<div id="tbar"><button id="tbm" aria-label="Abrir menu">'+I_MENU+'</button><b id="tbt"></b><button id="tbs" aria-label="Avisos" hidden></button><button id="tbtm" aria-label="Alternar tema">'+I_TEMA+'</button></div><div id="dws"></div><aside id="dw" aria-hidden="true"></aside>';
+  d.innerHTML='<div id="tbar"><button id="tbm" aria-label="Abrir menu">'+I_MENU+'</button><b id="tbt"><img src="icon-192.png" alt=""><span>Verbo Service</span></b><button id="tbs" aria-label="Avisos" hidden></button><button id="tbtm" aria-label="Alternar tema">'+I_TEMA+'</button></div><div id="dws"></div><aside id="dw" aria-hidden="true"></aside>';
   while(d.firstChild)document.body.appendChild(d.firstChild);
   document.getElementById('tbm').onclick=()=>abrirDw();
   document.getElementById('dws').onclick=fecharDw;
@@ -505,7 +532,7 @@ function limpaCabecalho(){
   }
   if(!h)return;
   const t=TB_TIT[vista],b=h.querySelector(':scope > b');
-  if(b&&b.textContent.trim()===t)b.classList.add('dup');
+  if(b&&vista==='lista'&&b.textContent.trim()===t)b.classList.add('dup');
   h.querySelectorAll('#tm,#sair,#sino').forEach(e=>e.classList.add('dup'));
   const vis=[...h.children].some(c=>{
     if(c.classList.contains('dup'))return false;
@@ -515,7 +542,7 @@ function limpaCabecalho(){
   });
   h.classList.toggle('so-tit',!vis);
 }
-function atualizaTb(){const t=document.getElementById('tbt');if(t)t.textContent=TB_TIT[vista]||'Verbo Service'}
+function atualizaTb(){}
 function abrirDw(){
   const w=document.getElementById('dw');if(!w)return;
   const em=meuEmail||'',nome=nomeUsuario(),ini=(nome[0]||'V').toUpperCase();
@@ -1286,30 +1313,86 @@ async function perfil(){
   const av=$('#pfav');if(av)av.onclick=async()=>{if(await ativarLembretes())perfil()};
   $('#pfx').onclick=()=>{const r=document.querySelector('.rail [data-nav=sair]');if(r)r.click()};
 }
+const I_KEY='<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12.5 19 4.5M16 7.5l2.5 2.5M14 9.5l2 2"/></svg>';
+const I_LOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const I_UNLOCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
+const I_MAIS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+const senhaAleatoria=()=>{const c='abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789',a=new Uint32Array(10);crypto.getRandomValues(a);return [...a].map(n=>c[n%c.length]).join('')};
+async function chamarUsuarios(body){
+  const r=await sb.functions.invoke('gerir-usuarios',{body});
+  if(r.error){
+    let m=r.error.message||'Falha ao chamar a função.';
+    try{const j=await r.error.context.json();if(j&&j.erro)m=j.erro}catch(e){}
+    if(/not found|404|Failed to send/i.test(m))m='A função de usuários ainda não está ativa no Supabase.';
+    return{erro:m};
+  }
+  if(r.data&&r.data.erro)return{erro:r.data.erro};
+  return{ok:true,data:r.data};
+}
 async function usuarios(){
   if(papel!=='admin'){lista();return}
   vista='usuarios';ocupado();clearInterval(timer);document.onkeydown=null;
   const [r,u0]=await Promise.all([sb.from('perfis').select('*').order('email'),sb.auth.getSession()]);
   const data=r.data||[],eu=u0.data.session&&u0.data.session.user;
   const rows=data.map(u=>{
-    const meu=eu&&u.user_id===eu.id,at=u.ativo!==false;
-    return `<div class="us${at?'':' bl'}" data-id="${u.user_id}"><div><b>${esc(u.email||'(sem e-mail)')}</b><small>${meu?'Você':(at?'Ativo':'Bloqueado')}</small></div><select class="pp"${meu?' disabled':''}><option value="operador"${u.papel==='operador'?' selected':''}>Operador</option><option value="admin"${u.papel==='admin'?' selected':''}>Administrador</option></select><button class="${at?'r':'g'}" data-a="bl"${meu?' disabled':''}>${at?'Bloquear':'Desbloquear'}</button></div>`;
+    const meu=eu&&u.user_id===eu.id,at=u.ativo!==false,em=u.email||'(sem e-mail)';
+    return `<div class="uc${at?'':' bl'}" data-id="${u.user_id}"><span class="ua">${esc((em[0]||'?').toUpperCase())}</span><div class="ui"><b>${esc(em)}</b><small>${meu?'Você · ':''}${at?'Ativo':'Bloqueado'}</small></div><div class="uac"><select class="pp" aria-label="Função"${meu?' disabled':''}><option value="operador"${u.papel==='operador'?' selected':''}>Operador</option><option value="admin"${u.papel==='admin'?' selected':''}>Administrador</option></select><button class="ib g" data-a="pw" title="Definir nova senha" aria-label="Definir nova senha"${meu?' disabled':''}>${I_KEY}</button><button class="ib ${at?'r':'g'}" data-a="bl" title="${at?'Bloquear acesso':'Desbloquear acesso'}" aria-label="${at?'Bloquear':'Desbloquear'}"${meu?' disabled':''}>${at?I_LOCK:I_UNLOCK}</button></div></div>`;
   }).join('');
-  $('#app').innerHTML=`<header><b>Usuários</b></header><main><p class="vz">Operadores controlam o cronograma. Administradores também gerenciam a saída e os usuários. Usuários bloqueados não conseguem entrar nem alterar nada.</p>${r.error?'<p class="err">Não foi possível carregar a lista. Rode o SQL de usuários no Supabase.</p>':''}<div id="us" style="margin-top:14px">${rows||'<p class="vz">Nenhum usuário encontrado.</p>'}</div><p class="tot">Para criar um novo acesso, adicione o usuário em Authentication, Users, no Supabase. Ele aparece aqui sozinho como Operador.</p></main>`;
+  const ativos=data.filter(u=>u.ativo!==false).length;
+  $('#app').innerHTML=`<header><b>Usuários</b></header><main class="um"><div class="uh"><div><b>${data.length} ${data.length===1?'usuário':'usuários'}</b><small>${ativos} ${ativos===1?'ativo':'ativos'} · Operadores controlam o cronograma; administradores também gerenciam usuários e a saída.</small></div><button class="p" id="uadd">${I_MAIS}<span>Adicionar</span></button></div>${r.error?'<p class="err">Não foi possível carregar a lista.</p>':''}<div id="us">${rows||'<p class="vz">Nenhum usuário encontrado.</p>'}</div></main>`;
+  const ok=(t,c)=>gota({titulo:t,corpo:c});
+  $('#uadd').onclick=()=>{
+    janela('centro',`<h2>Novo usuário</h2>
+      <label>E-mail<input id="ne" type="email" autocomplete="off" autocapitalize="none" placeholder="nome@email.com"></label>
+      <label>Senha<div class="sn"><input id="ns" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="ng">Gerar</button></div></label>
+      <label>Função no app<select id="nf"><option value="operador">Operador — controla o cronograma</option><option value="admin">Administrador — também gerencia usuários e saída</option></select></label>
+      <p class="vz" style="margin:10px 0 0">O acesso é liberado na hora. Passe o e-mail e a senha para a pessoa.</p>
+      <div class="bt2"><button class="g" id="nc">Cancelar</button><button class="p" id="nk">Criar usuário</button></div>`);
+    $('#ne').focus();
+    $('#ng').onclick=()=>{$('#ns').value=senhaAleatoria()};
+    $('#nc').onclick=fechar;
+    $('#nk').onclick=async()=>{
+      const email=$('#ne').value.trim().toLowerCase(),senha=$('#ns').value,funcao=$('#nf').value;
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ok('E-mail inválido','Confira o e-mail digitado.');return}
+      if(senha.length<6){ok('Senha muito curta','Use pelo menos 6 caracteres.');return}
+      const b=$('#nk');b.disabled=true;b.textContent='Criando...';
+      const x=await chamarUsuarios({acao:'criar',email,senha,papel:funcao});
+      if(x.erro){b.disabled=false;b.textContent='Criar usuário';ok('Não foi possível criar',x.erro);return}
+      fechar();ok('Usuário criado',email+' já pode entrar.');usuarios();
+    };
+  };
   $('#us').onchange=async e=>{
-    const w=e.target.closest('.us');if(!w||!e.target.classList.contains('pp'))return;
+    const w=e.target.closest('.uc');if(!w||!e.target.classList.contains('pp'))return;
     const x=await sb.from('perfis').update({papel:e.target.value}).eq('user_id',w.dataset.id);
-    if(x.error)alert('Não foi possível alterar: '+x.error.message);
+    if(x.error)ok('Não foi possível alterar',x.error.message);else ok('Função atualizada','A mudança vale no próximo acesso da pessoa.');
     usuarios();
   };
   $('#us').onclick=async e=>{
-    if(e.target.dataset.a!=='bl')return;
-    const w=e.target.closest('.us'),u=data.find(z=>z.user_id===w.dataset.id);
-    const at=u.ativo!==false;
-    if(at&&!confirm('Bloquear o acesso de '+(u.email||'este usuário')+'?'))return;
-    const x=await sb.from('perfis').update({ativo:!at}).eq('user_id',u.user_id);
-    if(x.error)alert('Não foi possível alterar: '+x.error.message);
-    usuarios();
+    const btn=e.target.closest('button[data-a]');if(!btn||btn.disabled)return;
+    const w=btn.closest('.uc'),u=data.find(z=>z.user_id===w.dataset.id);if(!u)return;
+    if(btn.dataset.a==='bl'){
+      const at=u.ativo!==false;
+      if(at&&!confirm('Bloquear o acesso de '+(u.email||'este usuário')+'?'))return;
+      const x=await sb.from('perfis').update({ativo:!at}).eq('user_id',u.user_id);
+      if(x.error)ok('Não foi possível alterar',x.error.message);else ok(at?'Usuário bloqueado':'Usuário liberado',u.email||'');
+      usuarios();return;
+    }
+    if(btn.dataset.a==='pw'){
+      janela('centro',`<h2>Nova senha</h2><p class="vz" style="margin:0 0 6px">${esc(u.email||'')}</p>
+        <label>Senha<div class="sn"><input id="ps" type="text" autocomplete="off" autocapitalize="none" placeholder="Mínimo de 6 caracteres"><button class="g" type="button" id="pg">Gerar</button></div></label>
+        <div class="bt2"><button class="g" id="pc">Cancelar</button><button class="p" id="pk">Salvar senha</button></div>`);
+      $('#ps').focus();
+      $('#pg').onclick=()=>{$('#ps').value=senhaAleatoria()};
+      $('#pc').onclick=fechar;
+      $('#pk').onclick=async()=>{
+        const senha=$('#ps').value;
+        if(senha.length<6){ok('Senha muito curta','Use pelo menos 6 caracteres.');return}
+        const b=$('#pk');b.disabled=true;b.textContent='Salvando...';
+        const x=await chamarUsuarios({acao:'senha',user_id:u.user_id,senha});
+        if(x.erro){b.disabled=false;b.textContent='Salvar senha';ok('Não foi possível alterar',x.erro);return}
+        fechar();ok('Senha alterada','Passe a nova senha para '+(u.email||'a pessoa')+'.');
+      };
+    }
   };
 }
 async function lista(){
