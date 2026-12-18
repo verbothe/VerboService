@@ -430,6 +430,26 @@ main[data-m=grade] .addw,main[data-m=grade] #its,main[data-m=grade]>.tot,main[da
 .ib.ok{background:rgba(108,153,138,.2);border-color:rgba(108,153,138,.6);color:#3F6F5F}
 [data-tema=escuro] .ib.ok{color:#8FC1AF}
 .bdg{margin-left:auto;font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#D5A95F;color:#172B3A;font:800 11.5px/1 'Manrope',system-ui,sans-serif}
+#inst{position:fixed;inset:0;z-index:1000;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(36px + env(safe-area-inset-top,0px)) 24px calc(28px + env(safe-area-inset-bottom,0px));background:#F5F2EA;color:#172B3A;display:flex;flex-direction:column;animation:instin .5s cubic-bezier(.2,.8,.2,1)}
+#inst .ic{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+#inst .ic img{width:56px;height:56px;border-radius:15px;box-shadow:0 8px 22px rgba(23,43,58,.18)}
+#inst .ic b{font:800 21px/1 'Manrope',system-ui,sans-serif;letter-spacing:-.02em}
+#inst h1{margin:0 0 10px;font:800 28px/1.15 'Manrope',system-ui,sans-serif;letter-spacing:-.02em}
+#inst p{margin:0 0 22px;font-size:15.5px;line-height:1.5;color:#4b5f6c}
+#inst ol{list-style:none;margin:6px 0 0;padding:0}
+#inst li{display:flex;gap:14px;align-items:flex-start;margin:0 0 18px;font-size:15.5px;line-height:1.45}
+#inst li i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(108,153,138,.2);color:#3F6F5F;font:800 15px/1 'Manrope',system-ui,sans-serif;font-style:normal}
+#inst li span{padding-top:5px}
+#inst .ish{display:inline-block;vertical-align:-4px;width:20px;height:20px;stroke:#2f6df0;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#inst .ish circle{fill:#4b5f6c;stroke:none}
+#inst .icp{display:block;margin-top:8px;padding:8px 14px;border-radius:10px;border:1px solid rgba(23,43,58,.2);background:#fff;color:#172B3A;font:600 13.5px/1 'DM Sans',system-ui,sans-serif}
+#inst .ip{margin:0 0 22px;padding:15px;border:0;border-radius:14px;background:#D5A95F;color:#172B3A;font:700 16px/1 'DM Sans',system-ui,sans-serif;box-shadow:0 8px 20px rgba(213,169,95,.4)}
+#inst .ip[hidden]{display:none}
+#inst .ipn{margin:auto auto 0;padding:14px 10px;border:0;background:transparent;color:#2f6df0;font:600 16.5px/1 'DM Sans',system-ui,sans-serif}
+#inst small{text-align:center;color:#7a8a94;font-size:12.5px;margin-top:2px}
+@media(prefers-color-scheme:dark){#inst{background:#0f1b25;color:#F5F2EA}#inst p{color:#9fb1bd}#inst li i{color:#8FC1AF}#inst .icp{background:#172B3A;color:#F5F2EA;border-color:rgba(255,255,255,.18)}#inst .ish{stroke:#6fa0ff}#inst .ish circle{fill:#9fb1bd}#inst .ipn{color:#6fa0ff}#inst small{color:#7d909c}}
+body.inst-on{overflow:hidden}
+@keyframes instin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #tbar,#dw,#dws{display:none}
 @media(max-width:820px){
   .rail{display:none}
@@ -715,6 +735,37 @@ const irLista=d=>{selD=d;const x=new Date(d+'T00:00:00');cur=new Date(x.getFullY
 })();
 if(P.get('saida'))saida(P.get('saida'));else if(P.get('ver'))visao(P.get('ver'),true);else admin();
 if(P.get('gota'))setTimeout(()=>gota({titulo:'Programação atualizada',corpo:'Quinta de Ensino · hoje às 19:00. Toque para ver.'}),700);
+/* página de instalação: só no navegador do celular (primeiro link enviado). No app instalado, na visualização e na saída nunca aparece. */
+(()=>{
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  let pula=false;try{pula=sessionStorage.getItem('inst-pula')==='1'}catch(e){}
+  if(!(ios||and)||matchMedia('(display-mode: standalone)').matches||navigator.standalone||pula||P.get('saida')||P.get('ver')||/access_token|type=|error/.test(HASH0))return;
+  const SH='<svg class="ish" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>',DOTS='<svg class="ish" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';
+  const cp='<button class="icp" type="button">Copiar link</button>';
+  const passos=ios?[
+    'Abra este link no <b>Safari</b>, o navegador da bússola azul. Se já está nele, vá para o próximo passo. '+cp,
+    'Toque em <b>Compartilhar</b> '+SH+' na barra do Safari.',
+    'Role a lista e toque em <b>Adicionar à Tela de Início</b>, depois em <b>Adicionar</b>.',
+    'Feche o Safari e abra o <b>Verbo Service</b> pelo ícone novo na tela inicial.'
+  ]:[
+    'Abra este link no <b>Chrome</b>. Se estiver no WhatsApp ou Instagram, toque nos três pontos '+DOTS+' e em <b>Abrir no Chrome</b>. '+cp,
+    'No Chrome, toque nos três pontos '+DOTS+' no canto da tela.',
+    'Toque em <b>Instalar aplicativo</b> (ou <b>Adicionar à tela inicial</b>) e confirme.',
+    'Abra o <b>Verbo Service</b> pelo ícone novo na tela inicial.'
+  ];
+  const d=document.createElement('div');d.id='inst';
+  d.innerHTML=`<div class="ic"><img src="icon-192.png" alt=""><b>Verbo Service</b></div><h1>Instale o app no seu celular</h1><p>Programação do culto na tela inicial: tela cheia, sem a barra do navegador, avisos de alteração e a sessão guardada.</p><button class="ip" id="ipb" type="button" hidden>Instalar agora</button><ol>${passos.map((t,i)=>`<li><i>${i+1}</i><span>${t}</span></li>`).join('')}</ol><button class="ipn" id="ipn" type="button">Continuar no navegador</button><small>Depois de instalado, esta página não aparece mais.</small>`;
+  document.body.appendChild(d);document.body.classList.add('inst-on');
+  const fecha=()=>{d.remove();document.body.classList.remove('inst-on');try{sessionStorage.setItem('inst-pula','1')}catch(e){}};
+  d.querySelector('#ipn').onclick=fecha;
+  const c=d.querySelector('.icp');
+  if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);c.textContent='Link copiado'}catch(e){c.textContent='Não foi possível copiar'}};
+  addEventListener('beforeinstallprompt',e=>{
+    e.preventDefault();const b=d.querySelector('#ipb');b.hidden=false;
+    b.onclick=async()=>{e.prompt();const r=await e.userChoice;if(r.outcome==='accepted')fecha()};
+  });
+  addEventListener('appinstalled',fecha);
+})();
 if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 function janela(tipo,html){
