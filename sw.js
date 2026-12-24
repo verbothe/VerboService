@@ -1,5 +1,5 @@
-const V='culto-v16';
-const ARQ=['./','index.html','manifest.json','icon-192.png','icon-512.png','fundo-claro.svg','fundo-escuro.svg'];
+const V='culto-v17';
+const ARQ=['./','index.html','manifest.json','icon-192.png','icon-512.png','vendor/supabase-2.45.4.js','vendor/dm-sans.woff2','vendor/outfit.woff2','vendor/manrope.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 const rede=(r,ms)=>new Promise((ok,er)=>{const t=setTimeout(()=>er(new Error('lento')),ms);fetch(r).then(x=>{clearTimeout(t);ok(x)},y=>{clearTimeout(t);er(y)})});
