@@ -24,6 +24,8 @@ html,body{margin:0;height:100%}
 body{font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;color:var(--tx);-webkit-font-smoothing:antialiased}
 body:not(.s){background:var(--bg)}
 body.s{background:transparent}
+body:not(.s)::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(fundo-claro.svg) center/cover no-repeat}
+html[data-tema=escuro] body:not(.s)::before{background-image:url(fundo-escuro.svg)}
 h1,h2,header b,.cur,.marca b{font-family:Manrope,"DM Sans",system-ui,sans-serif;letter-spacing:-.01em}
 h1{font-size:22px;margin:0 0 8px;font-weight:800}
 h2{font-size:17px;margin:0 0 4px;font-weight:700}
