@@ -1,4 +1,4 @@
-const V='culto-v20';
+const V='culto-v21';
 const ARQ=['./','index.html','manifest.json','icon-192.png','icon-512.png','vendor/supabase-2.45.4.js','vendor/dm-sans.woff2','vendor/outfit.woff2','vendor/manrope.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
