@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <script>try{if((function(t){return t==="escuro"||(t!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches)})(localStorage.getItem("tema-modo"))&&!/[?&]saida=/.test(location.search)){document.documentElement.dataset.tema="escuro";var m=document.querySelector('meta[name=theme-color]');if(m)m.content="#0E1A24"}}catch(e){}</script>
 <title>VerboService</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#F5F2EA">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Verbo Service">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -625,6 +625,16 @@ body:not([data-v=lista]) #tbtm{display:none}
 /* barra de menu some e volta com a rolagem */
 .nv{transition:transform .45s cubic-bezier(.22,.8,.24,1),opacity .35s ease}
 .nav-oculta .nv:not(:focus-within){transform:translateY(calc(100% + env(safe-area-inset-bottom,0px) + 28px));opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.4,0,.2,1),opacity .5s ease}
+/* o app passa por trás do relógio do iPhone: o que fica no alto desce o tanto certo */
+.lado:not(#jn){padding-top:calc(48px + env(safe-area-inset-top,0px))}
+#jn.lado aside{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media(max-width:820px){.lado:not(#jn){padding-top:calc(22px + env(safe-area-inset-top,0px))}}
+@media(min-width:821px){
+  body.comnav #lat{left:calc(16px + env(safe-area-inset-left,0px));top:calc(16px + env(safe-area-inset-top,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .pane{margin-left:calc(264px + env(safe-area-inset-left,0px));padding-right:env(safe-area-inset-right,0px)}
+  header{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+}
+@media(min-width:821px) and (max-width:1040px){.grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
